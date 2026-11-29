@@ -15,7 +15,9 @@ jobs:
 
     - name: Setup Minikube
       run: |
-        curl -LO https://github.com
+        HOST="github.com"
+        PATH_FILE="kubernetes/minikube/releases/latest/download/minikube-linux-amd64"
+        curl -LO "https://${HOST}/${PATH_FILE}"
         sudo install minikube-linux-amd64 /usr/local/bin/minikube
         minikube start --driver=docker
 
